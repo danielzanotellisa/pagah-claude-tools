@@ -24,12 +24,20 @@ PROJECT_ID="9a406cc4-faa8-4ed6-888e-e5c7109ac89f"
 LIBERADO_STATE_ID="8f9f2823-5c19-417a-b0c4-c48d47651369"
 EM_DEV_STATE_ID="78052490-4e3d-44ae-9a65-299015bac964"
 
-# ── Guard: must be on master ─────────────────────────────────────────────────
+# ── Ensure on master ─────────────────────────────────────────────────────────
 current_branch=$(git branch --show-current)
-if [ "$current_branch" != "master" ]; then
-    echo "Erro: você está em '$current_branch', não em master." >&2
-    echo "Mude para master antes de iniciar uma tarefa." >&2
+if [ -z "$current_branch" ]; then
+    echo "Erro: HEAD está em modo detached. Volte para master manualmente." >&2
     exit 1
+fi
+if [ "$current_branch" != "master" ]; then
+    if ! git diff --quiet || ! git diff --cached --quiet; then
+        echo "Erro: você está em '$current_branch' com mudanças não commitadas." >&2
+        echo "Commite ou descarte as mudanças antes de iniciar uma tarefa." >&2
+        exit 1
+    fi
+    echo "Você está em '$current_branch'. Mudando para master..."
+    git checkout master
 fi
 
 # ── Fetch tasks from Plane API ───────────────────────────────────────────────
