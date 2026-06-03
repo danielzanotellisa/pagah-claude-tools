@@ -32,7 +32,7 @@ Internal Claude Code tools for the Pagah development team.
 ### 2. Run the installer
 
 ```bash
-git clone https://github.com/pagah/pagah-claude-tools.git
+git clone https://github.com/danielzanotellisa/pagah-claude-tools.git
 cd pagah-claude-tools
 bash install.sh
 ```
